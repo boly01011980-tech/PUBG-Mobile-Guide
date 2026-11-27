@@ -1,0 +1,351 @@
+/* =========================================================
+   theme.css — W2 推坑專頁的衣服 👕
+   這週一樣先借穿，你只要寫 HTML。
+   換配色：到 index.html 把 <body class="theme-milktea">
+   改成 theme-milktea（奶茶）/ theme-matcha（抹茶）/ theme-taro（芋頭）
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap");
+
+/* 每個主題只換這幾個顏色 */
+body.theme-milktea { --bg: #fbf3e8; --card: #fffaf3; --ink: #3b2418; --soft: #8a6a55; --main: #c0703b; --pop: #ff6b6b; --line: #ead8c2; }
+body.theme-matcha  { --bg: #eef3e6; --card: #fbfdf7; --ink: #1f2e1a; --soft: #5f735a; --main: #4f8a3a; --pop: #e8a33d; --line: #d3e0c6; }
+body.theme-taro    { --bg: #f2ecf8; --card: #fcfaff; --ink: #2c1f3d; --soft: #6e5f84; --main: #8a5cc4; --pop: #ff8fb1; --line: #e0d4ef; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; line-height: 1.85; font-size: 17px;
+}
+a { color: var(--main); font-weight: 700; text-underline-offset: 4px; }
+img { max-width: 100%; }
+
+/* ---------- header：大封面 ---------- */
+header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 48px;
+  padding: 56px 20px 40px; text-align: left;
+  background: radial-gradient(circle at 80% 20%, var(--card), var(--bg) 70%);
+}
+header img { width: 220px; filter: drop-shadow(0 16px 24px rgba(0,0,0,.15)); }
+header h1 { font-family: "Bricolage Grotesque", "Noto Sans TC", sans-serif; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.15; margin: 0 0 8px; font-weight: 900; }
+header p { margin: 0; color: var(--soft); font-size: 1.1rem; max-width: 26em; }
+header strong { color: var(--pop); }
+
+/* ---------- nav：黏在上面的選單 ---------- */
+nav { position: sticky; top: 0; z-index: 5; background: var(--ink); padding: 10px 16px; }
+nav ul { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; max-width: 980px; }
+nav a { color: var(--card); text-decoration: none; padding: 4px 14px; border-radius: 999px; font-weight: 500; display: inline-block; }
+nav a:hover { background: var(--main); color: #fff; }
+
+/* ---------- main + aside：兩欄 ---------- */
+main { max-width: 980px; margin: 0 auto; padding: 32px 20px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+@media (min-width: 860px) { main { grid-template-columns: minmax(0, 1fr) 280px; align-items: start; } aside { position: sticky; top: 70px; grid-column: 2; grid-row: 1 / span 6; } }
+section, aside, article {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px;
+}
+section { scroll-margin-top: 70px; }
+h2 { margin: 0 0 12px; font-size: 1.45rem; display: flex; align-items: center; gap: 10px; }
+h2::after { content: ""; flex: 1; height: 2px; background: var(--line); }
+h3 { margin: 0 0 6px; color: var(--main); }
+p { margin: 8px 0; }
+ol, ul { padding-left: 1.4em; }
+li { margin: 6px 0; }
+li::marker { color: var(--main); font-weight: 700; }
+article { background: var(--bg); border-style: dashed; margin-top: 14px; }
+
+/* aside 側欄 */
+aside h2 { font-size: 1.1rem; }
+aside ul { list-style: none; padding: 0; }
+aside li { padding: 8px 12px; background: var(--bg); border-radius: 10px; }
+
+/* ---------- table 排行榜 ---------- */
+table { width: 100%; border-collapse: collapse; font-size: .95rem; overflow: hidden; border-radius: 12px; }
+caption { text-align: left; color: var(--soft); padding-bottom: 8px; font-size: .9rem; }
+th { background: var(--main); color: #fff; text-align: left; padding: 10px 12px; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+tr:nth-child(even) td { background: var(--bg); }
+.table-scroll, section:has(table) { overflow-x: auto; }
+
+/* ---------- form 留言表單 ---------- */
+form { display: grid; gap: 14px; }
+label { font-weight: 700; display: block; margin-bottom: 4px; }
+input[type="text"], input[type="email"], select, textarea {
+  width: 100%; font: inherit; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; background: #fff; color: #222;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--main); }
+fieldset { border: 2px dashed var(--line); border-radius: 12px; padding: 10px 14px; }
+fieldset label { display: inline-flex; gap: 6px; align-items: center; font-weight: 500; margin-right: 14px; }
+legend { font-weight: 700; padding: 0 6px; }
+button {
+  font: inherit; font-weight: 700; padding: 12px 22px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--pop); color: #fff; justify-self: start; box-shadow: 0 6px 0 rgba(0,0,0,.15);
+}
+button:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0,0,0,.15); }
+
+/* ---------- footer ---------- */
+footer { text-align: center; padding: 28px 16px 40px; color: var(--soft); font-size: .9rem; }
+footer a { color: var(--soft); }
+
+
+/* ===== 自訂創意改版：PUBG 戰場主題 ===== */
+body.theme-pubg {
+  --bg:#e8e8e2; --card:#f8f8f3; --ink:#202722; --soft:#69736a;
+  --main:#c5a34a; --pop:#df6b32; --line:#cfd2c8;
+}
+body.theme-pubg { background-image:linear-gradient(135deg,rgba(32,39,34,.035) 25%,transparent 25%,transparent 50%,rgba(32,39,34,.035) 50%,rgba(32,39,34,.035) 75%,transparent 75%,transparent);background-size:18px 18px; }
+body.theme-pubg header { position:relative; overflow:hidden; color:#fff; background:linear-gradient(120deg,#202b25 0%,#35453a 55%,#5b5a43 100%); text-align:left; padding:58px 24px 34px; }
+body.theme-pubg header::before { content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,20,17,.28),transparent 75%);pointer-events:none; }
+body.theme-pubg header img { width:min(38vw,340px);min-width:210px;position:relative;z-index:1;filter:drop-shadow(0 20px 25px rgba(0,0,0,.35)); }
+body.theme-pubg header>div { position:relative;z-index:1; }
+body.theme-pubg .kicker,.section-label { color:#e2c36c;font-size:.75rem;font-weight:900;letter-spacing:2px;margin:0 0 8px; }
+body.theme-pubg header h1 { color:#fff;font-size:clamp(2.3rem,6vw,4.4rem);text-shadow:3px 4px 0 rgba(0,0,0,.25); }
+body.theme-pubg header h1 span { color:#e5c65f; }
+body.theme-pubg header p { color:#e1e5dc; }
+body.theme-pubg header strong { color:#ff9a59; }
+body.theme-pubg .hero-button { display:inline-block;margin-top:16px;padding:9px 18px;border-radius:4px;background:#d96b32;color:#fff;text-decoration:none;font-weight:900; }
+body.theme-pubg .hero-stats { display:flex;gap:26px;flex-basis:100%;justify-content:center;margin-top:14px; }
+body.theme-pubg .hero-stats div { display:flex;align-items:center;gap:8px;color:#e8e8e2;font-size:.9rem; }
+body.theme-pubg .hero-stats b { color:#e5c65f;font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem; }
+body.theme-pubg nav { background:#171e19;border-bottom:3px solid #c5a34a; }
+body.theme-pubg nav a:hover { background:#c5a34a;color:#202722; }
+body.theme-pubg section,body.theme-pubg aside { border-radius:8px;box-shadow:0 10px 26px rgba(32,39,34,.07); }
+body.theme-pubg h2 { color:#27342b; }
+body.theme-pubg h2::after { background:linear-gradient(90deg,#c5a34a,transparent); }
+body.theme-pubg article { border-radius:7px; }
+body.theme-pubg .reason-list li { padding:7px 10px;border-left:3px solid #c5a34a;background:#f0f0e8;margin:9px 0; }
+body.theme-pubg .reason-list strong { color:#9a7421; }
+body.theme-pubg table { min-width:620px; }
+body.theme-pubg th { background:#344338; }
+body.theme-pubg tr:nth-child(even) td { background:#eeefe8; }
+body.theme-pubg .small-note,.form-hint { color:#788176;font-size:.82rem; }
+body.theme-pubg .check-list { list-style:none;padding:0; }
+body.theme-pubg .check-list li { padding:10px 12px;margin:8px 0;background:#eef0e9;border-left:4px solid #c5a34a;border-radius:3px; }
+body.theme-pubg .gear-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+body.theme-pubg .gear-card { margin:0;padding:18px;background:#eff0e9;border:1px solid #d5d8cc;border-radius:7px; }
+body.theme-pubg .gear-card span { font-size:1.8rem; }
+body.theme-pubg .gear-card h3 { color:#8b6c22;margin:5px 0; }
+body.theme-pubg .gear-card p { font-size:.9rem;color:#626e64; }
+body.theme-pubg .official-links { display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:22px;padding:16px;background:#e5e8dd;border-radius:6px;font-size:.9rem; }
+body.theme-pubg .official-links span { width:100%;font-weight:900;color:#344338; }
+body.theme-pubg .official-links a { color:#a85a2e; }
+body.theme-pubg form input,body.theme-pubg form select,body.theme-pubg form textarea { border-radius:5px;background:#fff;border-color:#cfd2c8; }
+body.theme-pubg form button { border-radius:4px;background:#d96b32; }
+body.theme-pubg .comments { margin-top:24px;padding-top:16px;border-top:1px dashed #cfd2c8; }
+body.theme-pubg .comments h3 { color:#344338; }
+body.theme-pubg .comments h3 span { display:inline-grid;place-items:center;margin-left:6px;width:24px;height:24px;border-radius:50%;background:#e5c65f;color:#202722;font-size:.8rem; }
+body.theme-pubg .comment-item { background:#eef0e9;border-left:4px solid #c5a34a;padding:12px 14px;margin:10px 0;border-radius:3px; }
+body.theme-pubg .comment-item small { color:#798276;margin-left:8px; }
+body.theme-pubg .aside-tip { background:#e9e5d6;padding:12px;border-left:3px solid #d96b32;font-size:.9rem; }
+body.theme-pubg footer { background:#202b25;color:#d9dfd5;border-top:4px solid #c5a34a; }
+body.theme-pubg footer a { color:#e5c65f; }
+@media(max-width:600px) {
+  body.theme-pubg header { text-align:center;padding:38px 18px 28px; }
+  body.theme-pubg header img { width:72%; }
+  body.theme-pubg .hero-stats { gap:12px;flex-wrap:wrap; }
+  body.theme-pubg .hero-stats div { font-size:.78rem; }
+  body.theme-pubg .gear-grid { grid-template-columns:1fr; }
+}
+
+
+/* ===== 電影感 PUBG 封面改版 ===== */
+body.theme-pubg header.cinematic-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #171717;
+  line-height: 0;
+}
+body.theme-pubg header.cinematic-cover::before { display: none; }
+body.theme-pubg header.cinematic-cover img {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  filter: none;
+}
+body.theme-pubg header.cinematic-cover .cover-cta {
+  position: absolute;
+  left: 16%;
+  top: 77%;
+  width: 26%;
+  height: 13%;
+  display: block;
+  border-radius: 12px;
+  cursor: pointer;
+}
+body.theme-pubg header.cinematic-cover .cover-cta:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 4px;
+}
+@media (max-width: 600px) {
+  body.theme-pubg header.cinematic-cover .cover-cta {
+    left: 15%; top: 76%; width: 29%; height: 15%;
+  }
+}
+
+
+/* ===== PUBG 動態電影封面：持續循環動畫 ===== */
+body.theme-pubg header.cinematic-cover {
+  min-height: min(78vw, 690px); height: min(78vw, 690px); max-height: 690px;
+  isolation: isolate; display: block; padding: 0; background: #151b17;
+}
+body.theme-pubg header.cinematic-cover .cover-background {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 48%;
+  transform:scale(1.035); animation: battlefield-drift 24s ease-in-out infinite alternate;
+}
+.hero-shade { position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(90deg,rgba(9,14,12,.78) 0%,rgba(9,14,12,.42) 43%,rgba(9,14,12,.06) 78%),linear-gradient(0deg,rgba(8,12,10,.45),transparent 45%); }
+.hero-copy { position:absolute; z-index:6; left:clamp(22px,9vw,150px); top:50%; transform:translateY(-43%); width:min(560px,65%); text-align:left; line-height:1.35; }
+.hero-kicker { color:#e7c96b!important; font-size:clamp(.65rem,1.2vw,.9rem)!important; letter-spacing:.22em; font-weight:900; margin:0 0 12px!important; }
+.hero-copy h1 { font-family:"Bricolage Grotesque",sans-serif; font-size:clamp(3.2rem,9vw,7.8rem)!important; line-height:.95!important; letter-spacing:-.055em; margin:0 0 16px!important; color:#fff; text-shadow:0 8px 28px #000; }
+.hero-copy h1 span { color:#e7c96b; }
+.hero-subtitle { color:#f0eee5!important; font-size:clamp(.95rem,2vw,1.35rem)!important; font-weight:700; text-shadow:0 2px 10px #000; }
+body.theme-pubg header.cinematic-cover .cover-cta { position:relative; left:auto; top:auto; width:auto; height:auto; display:inline-flex; align-items:center; gap:22px; margin-top:22px; padding:13px 22px; border:1px solid #f1d477; border-radius:3px; background:#d96b32; color:#fff; text-decoration:none; font-weight:900; line-height:1.2; box-shadow:0 8px 24px #0007; transition:transform .2s,background .2s,box-shadow .2s; }
+body.theme-pubg header.cinematic-cover .cover-cta:hover { transform:translateY(-4px); background:#ed7b3e; box-shadow:0 12px 30px #0009,0 0 22px #e5b84b88; }
+.hero-caption { margin-top:22px!important; color:#d8d9cc!important; font-size:.72rem!important; letter-spacing:.28em; font-weight:900; }
+.hero-coordinate { position:absolute; z-index:6; right:25px; bottom:22px; color:#f0d77f; font:700 .7rem/1.4 monospace; letter-spacing:.16em; writing-mode:vertical-rl; }
+.animated-plane { position:absolute; z-index:4; top:13%; left:-210px; width:clamp(105px,15vw,190px); color:#e9e6d9; opacity:.88; filter:drop-shadow(0 5px 6px #0009); animation:plane-flight 22s linear infinite; }
+.parachute-drop { position:absolute; z-index:3; width:48px; height:104px; opacity:.9; animation:parachute-fall 13s ease-in-out infinite; }
+.parachute-drop .canopy { position:absolute; top:0; left:0; width:48px; height:25px; border-radius:48px 48px 5px 5px; background:repeating-linear-gradient(90deg,#e9e1c8 0 11px,#a94a2d 11px 16px); border:1px solid #2c3028; }
+.parachute-drop .cords { position:absolute; top:22px; left:7px; width:34px; height:25px; border-left:1px solid #eee; border-right:1px solid #eee; border-bottom:1px solid #eee; }
+.parachute-drop .jumper { position:absolute; top:47px; left:21px; width:7px; height:22px; background:#20251f; border-radius:5px; box-shadow:-8px 4px 0 -2px #d6c8a0,8px 4px 0 -2px #d6c8a0; }
+.drop-one { top:4%; left:61%; animation-delay:-4s; transform:scale(.85); }
+.drop-two { top:1%; left:78%; animation-delay:-10s; transform:scale(.62); }
+.supply-smoke { position:absolute; z-index:2; bottom:-25px; width:150px; height:210px; pointer-events:none; opacity:0; filter:blur(15px); background:radial-gradient(ellipse at 50% 75%,rgba(201,48,30,.65),rgba(190,48,29,.3) 35%,transparent 72%); animation:smoke-rise 7s ease-in-out infinite; }
+.smoke-one { right:18%; animation-delay:-2s; }
+.smoke-two { right:23%; animation-delay:-5.5s; transform:scale(1.35); }
+@keyframes plane-flight { 0%{transform:translateX(0) translateY(0) rotate(-2deg)} 45%{transform:translateX(65vw) translateY(-12px) rotate(1deg)} 100%{transform:translateX(125vw) translateY(8px) rotate(-1deg)} }
+@keyframes parachute-fall { 0%{transform:translate3d(0,-30px,0) rotate(-5deg);opacity:0} 12%{opacity:.95} 50%{transform:translate3d(24px,220px,0) rotate(5deg)} 88%{opacity:.9} 100%{transform:translate3d(-8px,430px,0) rotate(-3deg);opacity:0} }
+@keyframes smoke-rise { 0%{transform:translateY(35px) scale(.65);opacity:0} 30%{opacity:.65} 75%{opacity:.35} 100%{transform:translateY(-150px) scale(1.5);opacity:0} }
+@keyframes battlefield-drift { from{transform:scale(1.035) translateX(0)} to{transform:scale(1.11) translateX(-1.5%)} }
+@media(max-width:600px) {
+  body.theme-pubg header.cinematic-cover { height:590px; min-height:590px; max-height:72svh; }
+  body.theme-pubg header.cinematic-cover .cover-background { object-position:61% center; }
+  .hero-shade { background:linear-gradient(90deg,rgba(8,13,10,.72),rgba(8,13,10,.2)),linear-gradient(0deg,rgba(8,12,10,.6),transparent 65%); }
+  .hero-copy { left:22px; right:18px; top:56%; width:auto; transform:translateY(-40%); }
+  .hero-copy h1 { font-size:clamp(3.4rem,16vw,5.2rem)!important; }
+  .hero-subtitle { max-width:18em; }
+  .hero-coordinate { right:12px; bottom:14px; font-size:.58rem; }
+  .animated-plane { top:12%; width:105px; }
+  .drop-one { left:57%; }
+  .drop-two { left:82%; }
+  .supply-smoke { right:8%; }
+  body.theme-pubg nav ul { gap:4px; }
+  body.theme-pubg nav a { padding:6px 9px; font-size:.82rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .cover-background,.animated-plane,.parachute-drop,.supply-smoke { animation:none!important; }
+  body.theme-pubg header.cinematic-cover .cover-cta { transition:none; }
+}
+/* ===== PUBG VIDEO PLAYER ===== */
+
+body.theme-pubg .map-video {
+    margin-bottom: 30px;
+}
+
+body.theme-pubg .video-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #111;
+}
+
+body.theme-pubg .video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+body.theme-pubg .map-video video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.gear-image {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.gear-card {
+    overflow: hidden;
+}
+
+.gear-card img {
+    transition: transform 0.3s ease;
+}
+
+.gear-card:hover img {
+    transform: scale(1.08);
+}
+
+/* ===== FIX GEAR GRID SIZE ===== */
+
+
+body.theme-pubg .gear-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 100%;
+    gap: 24px;
+    box-sizing: border-box;
+}
+
+
+body.theme-pubg .gear-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 24px;
+}
+
+
+body.theme-pubg .gear-image {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    display: block;
+    margin-bottom: 20px;
+}
+
+
+@media (max-width: 600px) {
+    body.theme-pubg .gear-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* FIX PUBG GEAR CARD SIZE */
+
+body.theme-pubg #loadout .gear-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+body.theme-pubg #loadout .gear-card {
+    width: 100%;
+    min-width: 0;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+body.theme-pubg #loadout .gear-card img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 16px;
+}
